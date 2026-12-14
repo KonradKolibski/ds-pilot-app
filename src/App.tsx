@@ -12,15 +12,15 @@ export function App() {
   };
 
   return (
-    <main className="mx-auto flex max-w-xl flex-col gap-lg p-xl">
-      <h1 className="text-md font-semibold">Aplikacja testowa DS</h1>
-      <p className="text-sm text-text-muted">
+    <main className="mx-auto flex max-w-(--container-xl) flex-col gap-lg p-xl">
+      <h1 className="text-heading-4 font-semibold">Aplikacja testowa DS</h1>
+      <p className="text-small text-muted-foreground">
         Wersja paczki widoczna w package.json. Nowe wersje przychodzą jako PR od Renovate.
       </p>
       <div className="flex flex-wrap gap-sm">
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
-        <Button variant="danger">Danger</Button>
+        <Button variant="destructive">Destructive</Button>
         <Button size="sm">Small</Button>
       </div>
       <div>
