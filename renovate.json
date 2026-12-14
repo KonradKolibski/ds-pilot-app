@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Warsaw",
+  "hostRules": [
+    {
+      "matchHost": "npm.pkg.github.com",
+      "hostType": "npm",
+      "token": "{{ secrets.DS_PACKAGES_TOKEN }}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Pozostałe zależności: grupowo, raz w tygodniu, żeby nie zasłaniały PR-ów z DS",
+      "matchPackageNames": ["*", "!@konradkolibski/ds-pilot"],
+      "groupName": "zależności aplikacji",
+      "schedule": ["before 9am on monday"]
+    },
+    {
+      "description": "DS: każda nowa wersja od razu, z changelogiem w opisie PR",
+      "matchPackageNames": ["@konradkolibski/ds-pilot"],
+      "labels": ["design-system"],
+      "commitMessageTopic": "design system",
+      "prPriority": 10
+    },
+    {
+      "description": "Wersja 1 flow: patch DS wchodzi sam, gdy CI jest zielone",
+      "matchPackageNames": ["@konradkolibski/ds-pilot"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr"
+    },
+    {
+      "description": "Wersja 1 flow: minor i major DS czekają na review developera aplikacji",
+      "matchPackageNames": ["@konradkolibski/ds-pilot"],
+      "matchUpdateTypes": ["minor", "major"],
+      "automerge": false,
+      "reviewers": ["KonradKolibski"]
+    }
+  ]
+}

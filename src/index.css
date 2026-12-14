@@ -1,0 +1,9 @@
+/* Tailwind aplikacji + tokeny DS. Klasy typu bg-primary-default pochodzą z theme.css paczki. */
+@import "tailwindcss";
+@import "@konradkolibski/ds-pilot/tokens.css";
+@import "@konradkolibski/ds-pilot/theme.css";
+
+body {
+  background: var(--ds-color-bg-default);
+  color: var(--ds-color-text-default);
+}
