@@ -12,7 +12,7 @@
   "packageRules": [
     {
       "description": "Pozostałe zależności: grupowo, raz w tygodniu, żeby nie zasłaniały PR-ów z DS",
-      "matchPackageNames": ["*", "!@konradkolibski/ds-pilot"],
+      "matchPackageNames": ["!@konradkolibski/ds-pilot"],
       "groupName": "zależności aplikacji",
       "schedule": ["before 9am on monday"]
     },
